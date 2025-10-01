@@ -1,0 +1,132 @@
+
+	<section>
+		<p>python类</p>
+		<pre><code class="python" data-trim style="font-family: 'JetBrains Mono';font-size: 18px;">
+import binascii
+
+from random import randint
+# from Cryptodome.PublicKey import RSA
+# from Cryptodome.Cipher import PKCS1_v1_5
+
+class RSA(object):
+	"""docstring for RSA"""
+	def __init__(self, arg):
+		super(RSA, self).__init__()
+		self.arg = arg
+
+#模重复平方
+	def ReModule(b,n,m): #b^n(mod m)
+	#1-二进制转换n
+		result=1
+		n1=bin(n)
+		BinList = list(str(n1)[2:][::-1])
+		#开始遍历
+		for i in BinList:
+			if int(i) == 1:
+				result = (result*b)%m
+				b = (b*b)%m
+			else:
+				b = (b*b)%m
+		return result
+
+#大素数生成
+	def PrimerGen(size): #生成size位的素数,rsa2048中size=2048
+	    while True:
+	        n = randint(0, 1 << (size))#求2^size之间的大数
+	        if n % 2 != 0:
+	            found = True
+	            # 随机性测试
+	            for i in range(0, 5):   #5的时候错误率已经小于千分之一
+	                if RSA.PrimerCheck(n) == False:
+	                    found = False
+	                    break
+	            if found == True:
+	                return n
+
+#Miller Rabin素性检测
+#费马小定理+二次探测
+	def PrimerCheck(num,times=10): #对num检测times次
+		if num < 3:
+			return b==2
+		u = num-1
+		t = 0
+		while u%2 ==0:#若为偶数
+			u//=2
+			t+=1
+		for i in range(1,times+1): #费马小定理检测
+			x = randint(2,num-1)
+			v = RSA.ReModule(x,u,num)
+			if v==1 or v==num-1:
+				continue
+			for j in range(t+1):
+				v = v*v%num
+				if v==num-1:
+					break
+			else:
+				return False
+		return True
+
+
+#欧几里得算法
+	def gcd(a, b):
+		while a != 0:
+			a, b = b % a, a
+		return b
+
+#欧拉定理求公钥
+	def Euler(a,n): #a^{\phi(n)}−1
+		if a%n==0:
+			print(str(a)+"%"+str(n)+"==0")
+			return False
+		phi_n = 0
+		for i in range(1,n):
+			if RSA.gcd(i,n)!=0:
+				phi_n+=1
+		return pow(a,phi_n)-1 #目标是rsa2048 
+					#在python pow()已经够用了
+		</code>
+	</section>
+
+	<section>
+		<p>实现RSA的python代码</p>
+		<pre><code class="python" data-trim style="font-family: 'JetBrains Mono';font-size: 18px;">
+from RSATools import RSA
+
+p = RSA.PrimerGen(1024)
+print("p--done")
+print("p = "+str(p))
+
+q = RSA.PrimerGen(1024)
+while q==p:
+	q = RSA.PrimerGen(1024)
+print("q--done")
+print("q = "+str(q))
+
+
+n = p*q
+print("n---done")
+print("n = "+str(n))
+
+phi = (p-1)*(q-1)
+print("phi--done")
+print("phi = "+str(phi))
+
+e=0
+for i in range(2,n):
+	if RSA.gcd(i,phi)==1:
+		e=i
+		break
+print("e--done")
+print("e = "+str(e))
+
+co = 1
+while 1:
+	if (co*phi+1)%e==0:
+		d = (co*phi+1)//e
+		break
+	co+=1
+
+print("d--done")
+print("d = "+str(d))
+		</code></pre>
+	</section>

@@ -1,0 +1,442 @@
+<!doctype html>
+<html>
+
+<head>
+	<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+	</script>
+
+	<script type="text/x-mathjax-config">
+			MathJax.Hub.Config({
+			tex2jax: {inlineMath: [['$','$'], ['\(','\)']]}
+			});
+		</script>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+	<title>RSA-PPT</title>
+
+	<link rel="stylesheet" href="css/reveal.css">
+	<link rel="stylesheet" href="css/theme/black.css">
+
+	<!-- Theme used for syntax highlighting of code -->
+	<link rel="stylesheet" href="lib/css/zenburn.css">
+
+	<!-- Printing and PDF exports -->
+	<script>
+		var link = document.createElement('link');
+		link.rel = 'stylesheet';
+		link.type = 'text/css';
+		link.href = window.location.search.match(/print-pdf/gi) ? 'css/print/pdf.css' : 'css/print/paper.css';
+		document.getElementsByTagName('head')[0].appendChild(link);
+	</script>
+</head>
+
+<body>
+	<div class="reveal">
+		<div class="slides">
+
+			<!--PPT 段落 -->
+
+			<section>
+				<p style="font-size:100px">
+					<font style="color: blue">RSA算法</font>在远程连接中的应用
+				</p>
+				<p class="fragment" style="font-size:50">Made By <font style="color:rgb(255,255,0);font-size:30">
+						廖xx、王xx、杨xx、陈xx、何xx、莫xx、高xx...</font>
+				</p>
+			</section>
+			<section data-background-image="https://s3.ax1x.com/2020/11/30/DR9brR.png">
+				<p style="color:orange;font-size:100px;text-align:left;">社会背景</p>
+
+				<p class="fragment" style="color:rgb(255,255,0); font-size:50;text-align: left">
+					网络技术的高速发展推动着云网络的出现，而对云网络（<b>如云服务器</b>）的管理往往需要使用者进行远程登陆，但是高强度的密码往往有丢失和被盗的风险</p>
+
+			</section>
+
+			<section data-background-image="https://s3.ax1x.com/2020/11/30/DR9brR.png">
+				<p style="color:orange;font-size:100px;text-align: left">技术背景</p>
+
+				<p class="fragment" style="color:rgb(255,255,0); font-size:50;text-align: left">
+					RSA算法自1978年以来经过不断的测试与改善已经成为了一门十分成熟的公钥密码体制可将其应用于用户认证方面，从而使登陆验证更加的高效、安全</p>
+			</section>
+
+			<section data-background-image="https://s3.ax1x.com/2020/11/30/DR9brR.png">
+				<p style="color:orange;font-size:100px;text-align: left">应用与验证</p>
+			</section>
+
+			<section>
+				<p class="fragment" style="text-align: left">进行远程登录的身份验证最常见的就是ssh（Secure
+					Shell）了，我们把公钥发送到服务器，而私钥留在本地，通过rsa算法的进行校验，就可以进行身份验证了</p>
+				<p class="fragment" style="text-align: left">
+					这种思路也被很快的实现了，当前的ssh登录也支持了使用RSA的公私钥对验证，那我们的验证就是利用小组设计的RSA算法生成rsa-1024的公私钥对，设置密钥对，如果能通过生成的密钥对使得ssh连接上服务器，那么设计成功
+				</p>
+			</section>
+
+			<section data-background-image="https://s3.ax1x.com/2020/11/30/DR9brR.png">
+				<p style="color:orange;font-size:100px">RSA算法介绍</p>
+			</section>
+
+			<section>
+				<img src="https://s3.ax1x.com/2020/11/19/DKIKMD.jpg" title="Rsa_security_founders" width="400">
+				<p class="fragment" style="color:rgb(255,255,0); font-size:30">
+					​ RSA是1977年由罗纳德·李维斯特（Ron Rivest）、阿迪·萨莫尔（Adi Shamir）和
+					伦纳德·阿德曼（Leonard Adleman）一起提出的。当时他们三人都在麻省理工学院
+					工作。RSA就是他们三人姓氏开头字母拼在一起组成的
+				</p>
+			</section>
+
+			<section>
+				<p>RSA算法的核心在于公钥加密体系</p>
+				<img src="https://s3.ax1x.com/2020/11/30/DR9VgJ.png" title="公钥体制的加密框图" width="1000">
+			</section>
+
+			<section data-markdown>
+				### 加密过程有以下几步：
+				- 要求接收消息的端系统，产生一对用来加密和解密的密钥，如图中的接收者
+				- B，产生一对密钥$PK_B$，$SK_B$，其中$PK_B$是公开钥，$SK_B$是秘密钥。
+				- 端系统B将加密密钥（如上图中的$PK_B$）予以公开。另一密钥则被保密（图中的$SK_B$）。
+				- A要想向B发送消息m，则使用B的公开钥加密m，表示为$c=E_{PKB}[m]$,其中c是密文，E是加密算法。
+				- B收到密文c后，用自己的秘密钥$SKB$解密，表示为$m=D{SKB}[c]$，其中D是解密算法。
+			</section>
+
+			<section>
+				<p style="text-align: left">单向函数: </p>
+				<p style="text-align: left">$y=f(x)$</p>
+				<p style="text-align: left">在计算上是容易的</p>
+				<p style="text-align: left">但是</p>
+				$x=f^{-1}(y)$
+				<p style="text-align: left">在计算上是不可行的</p>
+
+				<p class="fragment" style="text-align: left">这样的函数我们称为单向函数
+					而RSA中又涉及了包括<b>欧几里得算法、欧拉函数、欧拉定理等</b></p>
+			</section>
+
+
+			<!-- 欧几里得算法 -->
+			<section>
+				<section data-background-image="https://s3.ax1x.com/2020/11/30/DR9brR.png">
+					<p style="color:orange;font-size:100px">欧几里得算法</p>
+					<p class="fragment" style="text-align: left">欧几里得算法（又叫辗转相除法）是用来求两个正整数最大公约数的算法</p>
+				</section>
+
+				<section>
+					<p>功能：除了计算两个整数的最大公约数，此算法还能找到整数x、y（其中一个很可能是负数）</p>
+					<p class="fragment" style="text-align: left">通常谈到最大公因子时, 我们都会提到一个非常基本的事实: 给予两个整数 a 与 b, 必存在有整数 x 与 y
+						使得$ax+by= gcd(a,b)$</p>
+					<p class="fragment" style="text-align: left">有两个数a,b，对它们进行辗转相除法，可得它们的最大公约数</p>
+					<p class="fragment" style="text-align: left">收集辗转相除法中产生的式子，倒回去，可以得到$ax+by= gcd(a,b)$的整数解</p>
+				</section>
+
+				<section>
+					<p>实现的python代码</p>
+					<pre><code class="python" data-trim style="font-family: 'JetBrains Mono'">
+		def gcd(a, b):
+			while a != 0:
+				a, b = b % a, a
+			return b
+		</code></pre>
+				</section>
+			</section>
+
+			<!-- 模重复平方法 -->
+			<section>
+				<section>
+					<p style="color:orange;font-size:100px">模重复平方法</p>
+					<p class="fragment" style="text-align: left">
+						RSA算法里经常要用到“求x的n次方模m”这样的过程，平凡的求模幂方法在幂指数较大时耗时非常大,用$O(log_n)$的模重复平方，也称为平方乘算法可以加快计算模幂的速度，提高效率</p>
+				</section>
+
+				<section>
+					<p class="fragment">RSA的加密和解密过程是去求一个整数的整数次幂，再取模</p>
+					<p class="fragment">在这个运算过程中如果简单的运用递归，会超过编程语言规定的递归层数，甚至使用过多的栈帧导致<font color="red">内存枯竭</font>
+					</p>
+					<p class="fragment">然而如果利用模的运算性质，我们就可以<font color="red">大大减小中间运算结果</font>
+					</p>
+				</section>
+
+				<section data-background-image="https://s3.ax1x.com/2020/11/30/DR9brR.png">
+					<p>计算$b^m(mod\quad n)$</p>
+				</section>
+
+				<section>
+					<p class="fragment;" style="text-align: left;font-size: 32">利用模的性质可以知道</p>
+					<p class="fragment">$b^n(mod\quad m)=b(b^{n-1}(mod\quad m))(mod\quad m)$</p>
+					<p class="fragment" style="text-align: left;">那么$b^{16}(mod\quad m)$就可以为</p>
+					<p class="fragment">即：$b(b^{15-1}(mod\quad m))(mod\quad m)$</p>
+					<p class="fragment" style="text-align: left;"> 由此可见将m二进制转换，就为10000b，那么刚才的式子就为</p>
+					<p class="fragment">$16=2^0*1+2^1*2+2^3*0+2^4*1$</p>
+					<p class="fragment">$b^{16}≡b^0*(b^{2^1})^0*(b^{2^2})^0*(b^{2^3})^0*(b^{2^4})^1(mod\quad n)$</p>
+				</section>
+
+				<section>
+					<p style="text-align: left">之后我们将模数n二进制话</p>
+					<p class="fragment">$n=n_0+n_12+...+n_{k-1}2^{k-1}$</p>
+					<p class="fragment">则</p>
+					<p style="text-align: left;font-size: 32px" class="fragment">
+						$b^n≡b^{n_0}*(b^{2^1})^{n_1}*(b^{2^2})^{n_2}...(b^{2^{k-2}})^{n^{k-2}}(b^{2^{k-1}})^{n^{k-1}}
+						(mod\quad n)$</p>
+				</section>
+
+				<section>
+					<p style="text-align: left;font-size: 32px" class="fragment">
+						$b^n≡b^{n_0}*(b^{2^1})^{n_1}*(b^{2^2})^{n_2}...(b^{2^{k-2}})^{n^{k-2}}(b^{2^{k-1}})^{n^{k-1}}
+						(mod\quad n)$</p>
+					<p style="text-align: left;font-size: 32px" class="fragment">这样我就就可以单纯利用循环实现大数的幂次方模</p>
+				</section>
+
+				<section>
+					<p>实现的python代码</p>
+					<pre><code class="python" data-trim style="font-family: 'JetBrains Mono'">
+			def ReModule(b,n,m): #b^n(mod m)
+				#1-二进制转换n
+				result=1
+				n1=bin(n)
+				BinList = list(str(n1)[2:][::-1])
+				#开始遍历
+				for i in BinList:
+					if int(i) == 1:
+						result = (result*b)%m
+						b = (b*b)%m
+					else:
+						b = (b* b)%m
+				return result
+		</code></pre>
+				</section>
+			</section>
+
+			<!-- 欧拉定理 -->
+			<section>
+				<section>
+					<p style="color:orange;font-size:100px">欧拉定理</p>
+					<p class="fragment" style="color:rgb(255,255,0);font-size:32px">RSA的基础是数论的欧拉定理 ，它的安全性依赖于大整数因子分解的困难性
+					</p>
+					<p class="fragment" style="text-align: left">设n是一个大于1的正整数,a是一个与m互素的整数,根据欧拉定理得:</p>
+					<p class="fragment">$a^{\phi(n)}≡1(mod \quad n)$</p>
+					<p class="fragment">其中$\phi(n)$表示小于n的非负整数中与n互素的整数个数,称为欧拉函数,则有a的模n逆元为$a^{\phi(n)}−1$</p>
+					<!-- <p class="fragment">这样我们就可以快速地找到私钥所对应的公钥</p> -->
+				</section>
+
+				<section>
+					<p class="fragment">举个例子,a=3、n=5,满足条件</p>
+					<p class="fragment">求得$\phi(n) =\phi(5) = 4$，那么$3^4≡81$</p>
+					<p class="fragment">81%5 = 1</p>
+					<p class="fragment">那么3模5的逆元为:$3^4-1=80$</p>
+				</section>
+
+				<section>
+					<p class="fragment">在RSA中,我们选择a=3、n=5为p、q</p>
+					<p class="fragment">$n = pq = 15$、$\phi(n)=8$</p>
+					<p class="fragment">随机选择私钥$e=9$，根据欧拉定理得到公钥$d=81$</p>
+					<p class="fragment">这样在范围较大的数字里面快速找到公钥d</p>
+				</section>
+
+				<section>
+					<p>实现的python代码</p>
+					<pre><code class="python" data-trim style="font-family: 'JetBrains Mono'">
+			def Euler(a,n): #a^{\phi(n)}−1
+				if a%n==0:
+					print(str(a)+"%"+str(n)+"==0")
+					return False
+				phi_n = 0
+				for i in range(1,n):
+					if RSA.gcd(i,n)!=0:
+						phi_n+=1
+				return pow(a,phi_n)-1 #目标是rsa2048 
+							#在python pow()已经够用了
+		</code></pre>
+				</section>
+			</section>
+
+
+			<!-- 最终算法 -->
+			<section>
+				<section data-background-image="https://s3.ax1x.com/2020/11/30/DR9brR.png">
+					<p style="color:orange;font-size:100px">最终算法设计</p>
+				</section>
+
+				<section>
+					<p class="fragment">我们的目标是实现rsa2048的算法，其中2048代表的是公共模数n的信息长度</p>
+					<p class="fragment">即$2^{2048}$，有617位大小</p>
+					<p class="fragment">那么我们的p、q长度应该为$2^{1024}$的大素数</p>
+					<p class="fragment">这部分我们使用的是抽取随机数，并使用Miller-Rabin素性检测</p>
+				</section>
+
+				<section data-markdown style="font-size: 30px">
+					Miller-Rabin 概率检测算法的理论基础是费马小定理,
+					即设 n 是正奇整数，如果 n 是素数，则对于任意整数1 < b < n-1的b，有 $b^{(n-1)}≡1(mod n)$。该命题的逆命题为：若 $b^{(n-1)}≡1(mod n)$
+						不成立，则n是合数。但该命题的逆命题并不一定成立。即若 $b^{(n-1)}≡1(mod n)$，n 可能是素数，也可能是合数。 简单来说，如果对整数b(1 < b < n-1)，(n,
+						b)=1，使得 b^{(n-1)}≡1(mod n) 不成立，则 n 是合数，如果成立，则 n 可能是素数，也可能是合数，需要通过再找别的整数b(1 < b <
+						n-1)，进行判断，只要有一种b不成立则为合数 </section>
+
+						<section>
+							<p class="fragment">Miller-Rabin素性检测代码如下</p>
+							<pre><code class="python" data-trim style="font-family: 'JetBrains Mono';font-size: 18px;">
+		#Miller Rabin素性检测
+		#费马小定理+二次探测
+		def PrimerCheck(num,times=10): #对num检测times次
+			if num < 3:
+				return b==2
+			u = num-1
+			t = 0
+			while u%2 ==0:#若为偶数
+				u//=2
+				t+=1
+			for i in range(1,times+1): #费马小定理检测
+				x = randint(2,num-1)
+				v = RSA.ReModule(x,u,num)
+				if v==1 or v==num-1:
+					continue
+				for j in range(t+1):
+					v = v*v%num
+					if v==num-1:
+						break
+				else:
+					return False
+			return True	
+		</code></pre>
+						</section>
+						<section>
+							<p class="fragment">大素数生成代码如下</p>
+							<pre><code class="python" data-trim style="font-family: 'JetBrains Mono';font-size: 18px;">
+	#大素数生成
+	def PrimerGen(size): #生成size位的素数,rsa2048中size=2048
+		while True:
+			n = randint(1<<(size), 1 << (size+1))#求2^size 2^(size+1)之间的大数
+			if n % 2 != 0:
+				found = True
+				# 随机性测试
+				for i in range(0, 2):
+					if RSA.PrimerCheck(n) == False:
+						found = False
+						break
+				if found == True:
+					return n
+		</code></pre>
+						</section>
+
+						<section>
+							<p class="fragment" data-fragment-index="1">由上面的算法我们得到两个大素数p、q</p>
+							<p class="fragment" data-fragment-index="1">接着有了共模数n,$n=pq$</p>
+							<p class="fragment" data-fragment-index="1">由欧拉定理得到: $\phi(n)=(p-1)(q-1)$</p>
+							<p class="fragment" data-fragment-index="2">接着我们可以找到私钥e,e只需要和/$phi(n)$互素就行了</p>
+							<p class="fragment" data-fragment-index="2">这个可以很轻松的使用欧几里得算法得到</p>
+							<pre class="fragment" data-fragment-index="3"><code class="python" data-trim style="font-family: 'JetBrains Mono';font-size: 18px;">
+			e=0
+			for i in range(2,n):
+				if RSA.gcd(i,phi)==1:
+					e=i
+					break
+			print("e--done")
+			print("e = "+str(e))
+		</code></pre>
+						</section>
+
+						<section>
+							<p class="fragment" data-fragment-index="1">由于p、q已经是素数了，那么求公钥d的时候就简单一些</p>
+							<p class="fragment" data-fragment-index="1">需要满足$(de)mod\phi(n)=1$，而且我们上一步已经知道e了，则$de = k
+								\phi(n) +1 \quad k \geq 1$</p>
+							<pre class="fragment" data-fragment-index="2"><code class="python" data-trim style="font-family: 'JetBrains Mono';font-size: 18px;">
+			ed = 1
+			while 1:
+				if (ed*phi+1)%e==0:
+					d = (ed*phi+1)//e
+					break
+				ed+=1
+
+			print("d--done")
+			print("d = "+str(d))
+		</code></pre>
+							<p class="fragment" data-fragment-index="3">这样就得到了公私密钥</p>
+						</section>
+
+						<section>
+							<p class="fragment" data-fragment-index="1">我们继续讲e、d按照PCKS#8标准打包为ssh.private和ssh.public</p>
+						</section>
+
+						<section>
+							<p class="fragment" data-fragment-index="1">在2001年OpenSSH的文章格式如下</p>
+							<p style="font-size:30px;color:orange"><a class="site-page" target="_blank" rel="noopener"
+									href="https://www.openssh.com/txt/draft-ietf-secsh-publickeyfile-02.txt">SECSH
+									Public Key File Format</a></p>
+							<p class="fragment" data-fragment-index="1">这里使用python的“官方库”来对生成的密钥进行编码和保存</p>
+							<pre class="fragment" data-fragment-index="2"><code class="python" data-trim style="font-family: 'JetBrains Mono';font-size: 18px;">
+		def export_key(e,d,p,q,n,format='PEM', passphrase=None, pkcs=1,
+			   protection=None, randfunc=None):
+			if format=="OpenSSH":
+				e_bytes, n_bytes = [x.to_bytes() for x in (Integer(e), Integer(n))]
+				if bord(e_bytes[0]) & 0x80:
+					e_bytes = b'\x00' + e_bytes
+				if bord(n_bytes[0]) & 0x80:
+					n_bytes = b'\x00' + n_bytes
+				keyparts = [b'ssh-rsa', e_bytes, n_bytes]
+				keystring = b''.join([struct.pack(">I", len(kp)) + kp for kp in keyparts])
+				return b'ssh-rsa ' + binascii.b2a_base64(keystring)[:-1]
+
+			if format == "PEM":
+				print(format)
+				oid = "1.2.840.113549.1.1.1"
+				binary_key = DerSequence([0,n,e,d,p,q,d % (p-1),d % (q-1),Integer(q).inverse(p)]).encode()
+
+				key_type = 'PRIVATE KEY'
+				pem_str = PEM.encode(binary_key, key_type, passphrase, randfunc)
+				binary_key = PKCS8.wrap(binary_key, oid, None)
+				return tobytes(pem_str)
+			raise ValueError("Unknown key format '%s'. Cannot export the RSA key." % format)
+		</code></pre>
+
+						</section>
+
+						<section>
+							<p class="fragment" data-fragment-index="1">文件保存部分</p>
+							<pre class="fragment" data-fragment-index="2"><code class="python" data-trim style="font-family: 'JetBrains Mono';font-size: 18px;">
+		with open(filename_pub,"wb") as file:
+			a = RSA.export_key(e,d,p,q,n,"PEM")
+			file.write(a)
+			print(a)
+		print("[*]Pub Key file is writing in ",filename_pub)
+
+		with open(filename,"wb") as file:
+			a = RSA.export_key(e,d,p,q,n,"OpenSSH")
+			file.write(a)
+			print(a)
+
+		print("[*]Pub Key file is writing in",filename)
+		</code></pre>
+						</section>
+
+				</section>
+				<!-- 算法实验 -->
+				<section>
+					<section data-background-image="https://s3.ax1x.com/2020/11/30/DR9brR.png">
+						<p style="color:orange;font-size:100px">算法实验</p>
+						<p>项目地址</p>
+						<p>https://github.com/Joe1sn/RSA_works</p>
+					</section>
+				</section>
+
+
+
+
+		</div>
+	</div>
+
+	<script src="lib/js/head.min.js"></script>
+	<script src="js/reveal.js"></script>
+
+	<script>
+		// More info about config & dependencies:
+		// - https://github.com/hakimel/reveal.js#configuration
+		// - https://github.com/hakimel/reveal.js#dependencies
+		Reveal.initialize({
+			dependencies: [
+				{ src: 'plugin/markdown/marked.js' },
+				{ src: 'plugin/markdown/markdown.js' },
+				{ src: 'plugin/notes/notes.js', async: true },
+				{ src: 'plugin/highlight/highlight.js', async: true, callback: function () { hljs.initHighlightingOnLoad(); } }
+			]
+		});
+	</script>
+</body>
+
+</html>
